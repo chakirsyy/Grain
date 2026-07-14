@@ -1,0 +1,103 @@
+// Prisma schema for Grain
+// Docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// A funding scheme / grant ("aide") a user can be eligible for.
+model Aide {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  nom          String
+  description  String
+  organisme    String // e.g. "ADEME", "Région", "État"
+  categorie    Categorie
+  montantMin   Int      @default(0) // in euros
+  montantMax   Int      @default(0) // in euros
+  // Eligibility bounds — null means "no constraint".
+  minEffectif  Int?
+  maxEffectif  Int?
+  minRevenu    Int?
+  maxRevenu    Int?
+  secteurs     Secteur[]
+  regions      String[] // ISO region codes, empty = national
+  actif        Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  simulations SimulationAide[]
+
+  @@index([categorie])
+}
+
+// A service provider ("prestataire") on the marketplace.
+model Prestataire {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  nom         String
+  description String
+  siteWeb     String?
+  email       String?
+  ville       String?
+  region      String?
+  secteurs    Secteur[]
+  categories  Categorie[]
+  note        Float     @default(0) // average rating 0-5
+  verifie     Boolean   @default(false)
+  actif       Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([region])
+}
+
+// A saved simulation run and its results.
+model Simulation {
+  id        String   @id @default(cuid())
+  effectif  Int
+  revenu    Int
+  secteur   Secteur
+  region    String?
+  createdAt DateTime @default(now())
+
+  resultats SimulationAide[]
+}
+
+// Join table linking a simulation to a matched aide with a score.
+model SimulationAide {
+  id           String     @id @default(cuid())
+  simulation   Simulation @relation(fields: [simulationId], references: [id], onDelete: Cascade)
+  simulationId String
+  aide         Aide       @relation(fields: [aideId], references: [id], onDelete: Cascade)
+  aideId       String
+  score        Float // 0-1 match confidence
+
+  @@unique([simulationId, aideId])
+}
+
+enum Categorie {
+  RENOVATION
+  EMBAUCHE
+  INNOVATION
+  TRANSITION_ECOLOGIQUE
+  FORMATION
+  EXPORT
+  TRESORERIE
+}
+
+enum Secteur {
+  AGRICULTURE
+  INDUSTRIE
+  BATIMENT
+  COMMERCE
+  SERVICES
+  TECH
+  SANTE
+  TOURISME
+}
