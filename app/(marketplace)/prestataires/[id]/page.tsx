@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { db } from "@/lib/db";
-import { PageHeader } from "@/components/shared/PageHeader";
-import { Badge } from "@/components/shared/Badge";
+import { Badge, PageHeader, buttonClasses } from "@/components/shared/ui";
+import { ContactForm } from "@/components/marketplace/ContactForm";
 
 export const dynamic = "force-dynamic";
 
@@ -77,6 +77,22 @@ export default async function PrestataireDetailPage({
           <dd>{prestataire.secteurs.join(", ") || "—"}</dd>
         </div>
       </dl>
+
+      <div className="mt-8 rounded-xl border border-grain-200 bg-grain-50 p-6 dark:border-grain-800 dark:bg-grain-800/40">
+        <p className="text-grain-700 dark:text-grain-200">
+          Pas encore sûr des aides disponibles pour votre projet ?
+        </p>
+        <Link href="/simulateur" className={buttonClasses({ className: "mt-3" })}>
+          Vérifie tes aides pour ce projet →
+        </Link>
+      </div>
+
+      <div className="mt-10 max-w-xl">
+        <ContactForm
+          prestataireId={prestataire.id}
+          prestataireNom={prestataire.nom}
+        />
+      </div>
     </div>
   );
 }

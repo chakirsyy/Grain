@@ -1,5 +1,5 @@
 import { db } from "@/lib/db";
-import { PageHeader } from "@/components/shared/PageHeader";
+import { PageHeader } from "@/components/shared/ui";
 import { PrestataireCard } from "@/components/marketplace/PrestataireCard";
 
 export const metadata = {
