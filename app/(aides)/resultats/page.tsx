@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { db } from "@/lib/db";
 import { matchAides, type Profil } from "@/lib/matching";
-import { PageHeader } from "@/components/shared/PageHeader";
+import { PageHeader } from "@/components/shared/ui";
 import { AideCard } from "@/components/aides/AideCard";
 import type { Secteur } from "@prisma/client";
 

@@ -54,7 +54,24 @@ model Prestataire {
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
 
+  leads Lead[]
+
   @@index([region])
+}
+
+// A contact request ("lead") sent from a prestataire's page.
+model Lead {
+  id            String      @id @default(cuid())
+  prestataire   Prestataire @relation(fields: [prestataireId], references: [id], onDelete: Cascade)
+  prestataireId String
+  nom           String
+  email         String
+  message       String
+  statut        String      @default("nouveau") // nouveau | traite | archive
+  createdAt     DateTime    @default(now())
+
+  @@index([prestataireId])
+  @@index([statut])
 }
 
 // A saved simulation run and its results.

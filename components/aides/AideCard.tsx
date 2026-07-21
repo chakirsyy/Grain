@@ -1,4 +1,7 @@
-import { Badge } from "@/components/shared/Badge";
+"use client";
+
+import { useState } from "react";
+import { Badge, Button, Card } from "@/components/shared/ui";
 
 export interface AideCardProps {
   nom: string;
@@ -27,8 +30,15 @@ export function AideCard({
   montantMax,
   score,
 }: AideCardProps) {
+  const [open, setOpen] = useState(false);
+
+  const montant =
+    montantMin === montantMax
+      ? formatEuro(montantMax)
+      : `${formatEuro(montantMin)} – ${formatEuro(montantMax)}`;
+
   return (
-    <article className="rounded-xl border border-grain-200 p-5 dark:border-grain-800">
+    <Card className="flex flex-col p-5">
       <div className="mb-2 flex items-start justify-between gap-4">
         <h3 className="font-semibold text-grain-800 dark:text-grain-100">{nom}</h3>
         {score != null ? (
@@ -37,17 +47,37 @@ export function AideCard({
           </span>
         ) : null}
       </div>
-      <div className="mb-3 flex flex-wrap gap-2">
+
+      <div className="mb-4 flex flex-wrap gap-2">
         <Badge>{categorie}</Badge>
         <Badge>{organisme}</Badge>
       </div>
-      <p className="mb-3 text-sm text-grain-600 dark:text-grain-300">{description}</p>
-      <p className="text-sm font-medium text-grain-700 dark:text-grain-200">
-        {montantMin === montantMax
-          ? formatEuro(montantMax)
-          : `${formatEuro(montantMin)} – ${formatEuro(montantMax)}`}
+
+      <p className="text-sm text-grain-500 dark:text-grain-400">Montant estimé</p>
+      <p className="text-lg font-semibold text-grain-700 dark:text-grain-200">
+        {montant}
       </p>
-    </article>
+
+      <div className="mt-4 flex-1">
+        {open ? (
+          <p className="text-sm text-grain-600 dark:text-grain-300">
+            {description}
+          </p>
+        ) : null}
+      </div>
+
+      <div className="mt-4">
+        <Button
+          type="button"
+          variant="secondary"
+          size="sm"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+        >
+          {open ? "Masquer" : "En savoir plus"}
+        </Button>
+      </div>
+    </Card>
   );
 }
 

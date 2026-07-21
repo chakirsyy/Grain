@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Badge } from "@/components/shared/Badge";
+import { Badge, Card } from "@/components/shared/ui";
 
 export interface PrestataireCardProps {
   id: string;
@@ -22,11 +22,9 @@ export function PrestataireCard({
   verifie,
 }: PrestataireCardProps) {
   return (
-    <Link
-      href={`/prestataires/${id}`}
-      className="block rounded-xl border border-grain-200 p-5 transition hover:border-grain-400 hover:shadow-sm dark:border-grain-800"
-    >
-      <div className="mb-2 flex items-center justify-between gap-3">
+    <Link href={`/prestataires/${id}`} className="block">
+      <Card className="p-5 transition hover:border-grain-400 hover:shadow-sm">
+        <div className="mb-2 flex items-center justify-between gap-3">
         <h3 className="font-semibold text-grain-800 dark:text-grain-100">
           {nom} {verifie ? <span title="Vérifié">✅</span> : null}
         </h3>
@@ -38,11 +36,12 @@ export function PrestataireCard({
       <p className="mb-3 line-clamp-2 text-sm text-grain-600 dark:text-grain-300">
         {description}
       </p>
-      <div className="flex flex-wrap gap-2">
-        {categories.map((c) => (
-          <Badge key={c}>{c}</Badge>
-        ))}
-      </div>
+        <div className="flex flex-wrap gap-2">
+          {categories.map((c) => (
+            <Badge key={c}>{c}</Badge>
+          ))}
+        </div>
+      </Card>
     </Link>
   );
 }

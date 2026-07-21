@@ -1,4 +1,4 @@
-import { PageHeader } from "@/components/shared/PageHeader";
+import { PageHeader } from "@/components/shared/ui";
 import { SimulateurForm } from "@/components/aides/SimulateurForm";
 
 export const metadata = {
